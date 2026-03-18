@@ -1,0 +1,457 @@
+/* ================================ */
+/* RESPONSIVE STYLES — Mnemis       */
+/* ================================ */
+
+/* Global overflow prevention */
+html, body {
+  overflow-x: hidden;
+  max-width: 100vw;
+}
+
+.main {
+  overflow-x: hidden;
+  max-width: 100%;
+}
+
+/* ======================== */
+/* MOBILE SIDEBAR TOGGLE    */
+/* ======================== */
+.sidebar-toggle {
+  display: none;
+  position: fixed;
+  top: 16px;
+  left: 16px;
+  z-index: 200;
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  background: var(--ink);
+  border: none;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 12px rgba(26,24,20,0.2);
+}
+
+.sidebar-toggle span {
+  display: block;
+  width: 20px;
+  height: 2px;
+  background: var(--bg);
+  border-radius: 1px;
+  position: relative;
+  transition: all 0.3s;
+}
+
+.sidebar-toggle span::before,
+.sidebar-toggle span::after {
+  content: '';
+  position: absolute;
+  width: 20px;
+  height: 2px;
+  background: var(--bg);
+  border-radius: 1px;
+  left: 0;
+  transition: all 0.3s;
+}
+
+.sidebar-toggle span::before { top: -6px; }
+.sidebar-toggle span::after { top: 6px; }
+
+.sidebar-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(26,24,20,0.5);
+  z-index: 90;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.sidebar-close {
+  display: none;
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 32px;
+  height: 32px;
+  background: none;
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 6px;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  z-index: 101;
+}
+
+.sidebar-close::before,
+.sidebar-close::after {
+  content: '';
+  position: absolute;
+  width: 14px;
+  height: 2px;
+  background: rgba(245,240,232,0.6);
+  border-radius: 1px;
+}
+
+.sidebar-close::before { transform: rotate(45deg); }
+.sidebar-close::after { transform: rotate(-45deg); }
+
+
+/* ======================== */
+/* TABLET — max 1024px      */
+/* ======================== */
+@media (max-width: 1024px) {
+  .doc-header {
+    padding: 56px 48px 48px;
+  }
+
+  .doc-header h1 {
+    font-size: 42px;
+  }
+
+  .section {
+    padding: 48px 48px;
+  }
+
+  .phase-divider {
+    padding: 18px 48px;
+  }
+
+  .doc-footer {
+    padding: 32px 48px;
+  }
+}
+
+
+/* ======================== */
+/* SMALL TABLET — max 768px */
+/* ======================== */
+@media (max-width: 768px) {
+  /* Sidebar becomes off-canvas drawer */
+  .sidebar {
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+  }
+
+  .sidebar.open {
+    transform: translateX(0);
+  }
+
+  .sidebar-toggle {
+    display: flex;
+  }
+
+  .sidebar-close {
+    display: flex;
+  }
+
+  .sidebar-overlay.active {
+    display: block;
+    opacity: 1;
+  }
+
+  /* Main content takes full width */
+  .main {
+    margin-left: 0;
+  }
+
+  /* Header */
+  .doc-header {
+    padding: 72px 24px 40px;
+  }
+
+  .doc-header h1 {
+    font-size: 34px;
+    max-width: 100%;
+  }
+
+  .doc-header .subtitle {
+    font-size: 15px;
+    max-width: 100%;
+  }
+
+  .doc-header::after {
+    font-size: 100px;
+    right: -10px;
+    bottom: -20px;
+  }
+
+  .doc-meta {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  /* Sections */
+  .section {
+    padding: 40px 24px;
+  }
+
+  .section-header {
+    gap: 16px;
+  }
+
+  .section-title-block h2 {
+    font-size: 26px;
+  }
+
+  /* Card grid — 1 column */
+  .card-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Principles grid — 1 column */
+  .principles-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Metrics — 1 column */
+  .metrics-row {
+    grid-template-columns: 1fr;
+  }
+
+  /* Architecture layers — stack */
+  .arch-layer {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  /* JTBD — stack */
+  .jtbd-item {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  /* Error cards — stack */
+  .error-card {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  /* Empty state body — stack */
+  .empty-state-body {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  /* Obstacles — stack */
+  .obstacle-header {
+    grid-template-columns: 1fr;
+  }
+
+  .obstacle-problem {
+    border-right: none;
+  }
+
+  /* Closure steps */
+  .closure-step {
+    grid-template-columns: 32px 1fr;
+    gap: 12px;
+  }
+
+  .step-circle {
+    width: 32px;
+    height: 32px;
+    font-size: 11px;
+  }
+
+  .closure-steps::before {
+    left: 16px;
+  }
+
+  /* Phase divider */
+  .phase-divider {
+    padding: 16px 24px;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .phase-divider .phase-desc {
+    margin-left: 0;
+    order: 3;
+    width: 100%;
+    font-size: 11px;
+  }
+
+  .phase-divider .phase-line {
+    display: none;
+  }
+
+  /* Naming table — scrollable */
+  .naming-table {
+    display: block;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Footer */
+  .doc-footer {
+    padding: 28px 24px;
+    flex-direction: column;
+    gap: 12px;
+    text-align: center;
+  }
+
+  /* Screen header */
+  .screen-header {
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 16px 20px;
+  }
+
+  .screen-context {
+    margin-left: 0;
+    text-align: left;
+    max-width: 100%;
+  }
+
+  .screen-body {
+    padding: 20px 16px;
+  }
+
+  /* Prose max-width */
+  .prose {
+    max-width: 100%;
+  }
+
+  /* Flow step */
+  .flow-step {
+    grid-template-columns: 28px 1fr;
+    gap: 12px;
+  }
+
+  .flow-step-num {
+    width: 28px;
+    height: 28px;
+    font-size: 10px;
+  }
+
+  .step-flow::before {
+    left: 14px;
+  }
+
+  /* All inline-style tables inside principle-card etc. */
+  .principle-card .naming-table {
+    display: block;
+    overflow-x: auto;
+  }
+
+  /* Statement blocks */
+  .statement {
+    padding: 20px 20px;
+  }
+
+  /* Prevent any wide children from overflowing */
+  .section,
+  .screen-section,
+  .obstacle-card,
+  .principle-card {
+    overflow-x: hidden;
+    max-width: 100%;
+  }
+
+  /* Demo UI containers must stay in viewport */
+  .section > div[style] {
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+}
+
+
+/* ======================== */
+/* PHONE — max 480px        */
+/* ======================== */
+@media (max-width: 480px) {
+  .doc-header {
+    padding: 64px 16px 32px;
+  }
+
+  .doc-header h1 {
+    font-size: 28px;
+  }
+
+  .doc-header .subtitle {
+    font-size: 14px;
+  }
+
+  .doc-header::after {
+    display: none;
+  }
+
+  .section {
+    padding: 32px 16px;
+  }
+
+  .section-header {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .section-title-block h2 {
+    font-size: 22px;
+  }
+
+  .card {
+    padding: 18px;
+  }
+
+  .phase-divider {
+    padding: 14px 16px;
+  }
+
+  .phase-divider .phase-name {
+    font-size: 15px;
+  }
+
+  .doc-footer {
+    padding: 24px 16px;
+  }
+
+  .statement {
+    padding: 18px 14px;
+  }
+
+  .statement p {
+    font-size: 17px;
+  }
+
+  .hmw-item {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .subhead {
+    font-size: 19px;
+  }
+
+  .header-chips {
+    gap: 6px;
+  }
+
+  .chip {
+    font-size: 11px;
+    padding: 4px 10px;
+  }
+
+  /* Closure steps - tighter */
+  .closure-step {
+    grid-template-columns: 28px 1fr;
+    gap: 10px;
+  }
+
+  .step-content {
+    padding: 16px 18px;
+  }
+
+  .closure-steps::before {
+    left: 14px;
+  }
+
+  .screen-header {
+    padding: 14px 16px;
+  }
+
+  .screen-body {
+    padding: 16px 12px;
+  }
+}
