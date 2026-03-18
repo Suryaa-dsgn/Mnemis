@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 
 <head>
@@ -150,6 +150,13 @@
       color: var(--bg);
       background: rgba(255, 255, 255, 0.05);
       border-left-color: var(--accent-light);
+    }
+
+    .sidebar-nav li a.active {
+      color: var(--bg);
+      background: rgba(200, 96, 42, 0.12);
+      border-left-color: var(--accent);
+      font-weight: 500;
     }
 
     .sidebar-divider {
@@ -3685,6 +3692,42 @@
           document.querySelector('.sidebar-overlay').classList.remove('active');
         });
       });
+
+      // Scrollspy — highlight active sidebar link as user scrolls
+      (function () {
+        var navLinks = document.querySelectorAll('.sidebar-nav a[href^="#"]');
+        var sectionIds = Array.from(navLinks).map(function (a) {
+          return a.getAttribute('href').slice(1);
+        });
+        var sections = sectionIds.map(function (id) {
+          return document.getElementById(id);
+        }).filter(Boolean);
+
+        function setActive(id) {
+          navLinks.forEach(function (a) {
+            if (a.getAttribute('href') === '#' + id) {
+              a.classList.add('active');
+            } else {
+              a.classList.remove('active');
+            }
+          });
+        }
+
+        function onScroll() {
+          var threshold = 140;
+          var current = null;
+          for (var i = 0; i < sections.length; i++) {
+            if (sections[i].getBoundingClientRect().top <= threshold) {
+              current = sections[i].id;
+            }
+          }
+          if (!current) current = sections[0] ? sections[0].id : null;
+          if (current) setActive(current);
+        }
+
+        window.addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
+      })();
 
       // Make inline-styled demo UI grids responsive
       function handleDemoGrids() {
